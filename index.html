@@ -1,85 +1,60 @@
-<link rel="stylesheet" href="./style.css">
-<script src="./script.js" defer></script> '
-
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <title>Redmi Dashboard</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
 <body>
-<div class="container">
+  <main class="container">
+    <header class="top">
+      <div><div class="brand"><span class="brand-mark">◉</span> Redmi Dashboard</div><div class="eyebrow">MIUI STYLE</div></div>
+      <div class="live-pill"><span class="live-dot"></span><span data-i18n="live">LIVE</span></div>
+    </header>
 
-    <!-- MAIN DASHBOARD -->
-    <div class="top">
-        <div class="brand">◉ Redmi Dashboard</div>
-        <span style="font-size:11px;color:var(--muted)">MIUI STYLE</span>
-    </div>
-
-    <div class="card">
-        <div class="label" data-i18n="time">CURRENT TIME</div>
+    <section class="dashboard-grid" aria-label="Phone information">
+      <article class="card time-card">
+        <div class="card-heading"><span class="icon">◷</span><span class="label" data-i18n="time">CURRENT TIME</span></div>
         <div class="clock" id="clock">00:00:00</div>
-        <div class="date" id="date"></div>
-    </div>
-
-    <div class="card">
-        <div class="label" data-i18n="battery">BATTERY</div>
-        <div class="battery-top">
-            <div class="percent" id="percent">--%</div>
-            <div class="battery-icon" id="batteryIcon">▰</div>
-        </div>
-        <div class="bar">
-            <div class="fill" id="fill"></div>
-        </div>
-        <div class="status" id="batteryStatus">Checking...</div>
-    </div>
-
-    <div class="card">
-        <div class="label" data-i18n="runtimeTitle">RUNTIME</div>
+        <div class="date" id="date">Loading date…</div>
+      </article>
+      <article class="card battery-card">
+        <div class="card-heading"><span class="icon">▰</span><span class="label" data-i18n="battery">BATTERY</span></div>
+        <div class="battery-top"><div class="percent" id="percent">--%</div><div class="battery-state" id="batteryIcon">▰</div></div>
+        <div class="bar"><div class="fill" id="fill"></div></div>
+        <div class="status" id="batteryStatus" data-i18n="batteryChecking">Checking battery…</div>
+      </article>
+      <article class="card runtime-card">
+        <div class="card-heading"><span class="icon">◴</span><span class="label" data-i18n="runtimeTitle">RUNTIME</span></div>
         <div class="runtime" id="runtime">00:00:00</div>
-    </div>
-
-    <div class="scroll-hint">↓ Scroll down for Settings ↓</div>
-
-    <!-- SETTINGS SECTION -->
-    <section id="settings">
-        <h2 data-i18n="settingsTitle">Settings</h2>
-
-        <div class="card">
-            <div class="setting">
-                <div>
-                    <div class="setting-title" data-i18n="keep">Keep screen on</div>
-                    <div class="setting-desc" id="wakeStatus"></div>
-                </div>
-                <label class="switch">
-                    <input type="checkbox" id="wakeToggle">
-                    <span class="slider"></span>
-                </label>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="setting">
-                <div>
-                    <div class="setting-title" data-i18n="dark">Dark mode</div>
-                    <div class="setting-desc" data-i18n="darkDesc">Use a darker appearance.</div>
-                </div>
-                <label class="switch">
-                    <input type="checkbox" id="darkToggle">
-                    <span class="slider"></span>
-                </label>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="setting">
-                <div>
-                    <div class="setting-title" data-i18n="languageTitle">Language</div>
-                    <div class="setting-desc" data-i18n="languageDesc">Choose your language.</div>
-                </div>
-                <select class="language" id="language">
-                    <option value="en">English</option>
-                    <option value="pl">Polski</option>
-                </select>
-            </div>
-        </div>
+        <div class="date" data-i18n="runtimeDesc">Time since this page was opened</div>
+      </article>
     </section>
 
-    <div class="bottom">REDMI DASHBOARD • MIUI STYLE</div>
+    <div class="scroll-hint"><span>↓</span> <span data-i18n="scrollHint">Scroll down for Settings</span> <span>↓</span></div>
 
-</div>
+    <section id="settings">
+      <div class="section-heading"><div class="eyebrow" data-i18n="preferences">PREFERENCES</div><h1 data-i18n="settingsTitle">Settings</h1></div>
+      <article class="card setting-card">
+        <div class="setting"><div class="setting-copy"><div class="setting-title" data-i18n="keep">Keep screen on</div><div class="setting-desc" id="wakeStatus" data-i18n="wakeOff">Prevent the screen from sleeping</div></div>
+          <label class="switch"><input type="checkbox" id="wakeToggle" aria-label="Keep screen on"><span class="slider"></span></label>
+        </div>
+      </article>
+      <article class="card setting-card">
+        <div class="setting"><div class="setting-copy"><div class="setting-title" data-i18n="dark">Dark mode</div><div class="setting-desc" data-i18n="darkDesc">Use a darker appearance</div></div>
+          <label class="switch"><input type="checkbox" id="darkToggle" aria-label="Dark mode"><span class="slider"></span></label>
+        </div>
+      </article>
+      <article class="card setting-card language-card">
+        <div class="setting"><div class="setting-copy"><div class="setting-title" data-i18n="languageTitle">Language</div><div class="setting-desc" data-i18n="languageDesc">Choose your language</div></div>
+          <select class="language" id="language" aria-label="Language"><option value="en">English</option><option value="pl">Polski</option></select>
+        </div>
+      </article>
+    </section>
+    <footer class="bottom">REDMI DASHBOARD <span>•</span> MIUI STYLE</footer>
+  </main>
 </body>
+</html>
