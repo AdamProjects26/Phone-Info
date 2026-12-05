@@ -95,14 +95,27 @@
     $("wakeStatus").textContent = translations[lang()].wakeOff;
   }
 
-  const savedTheme = localStorage.getItem("redmi-dashboard-theme");
-  const dark = savedTheme ? savedTheme==="dark" :
-    !(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
-  document.body.classList.toggle("light-mode",!dark);
-  darkToggle.checked = dark;
-  darkToggle.addEventListener("change",() => {
-    document.body.classList.toggle("light-mode",!darkToggle.checked);
-    localStorage.setItem("redmi-dashboard-theme",darkToggle.checked ? "dark" : "light");
+  // Theme: apply before interaction and persist the user's selection.
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("redmi-dashboard-theme"); } catch (e) {}
+  const initialTheme = savedTheme === "light" || savedTheme === "dark"
+    ? savedTheme
+    : ((window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark");
+
+  function setTheme(theme, save = true) {
+    const selected = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", selected);
+    darkToggle.checked = selected === "dark";
+    const metaTheme = document.getElementById("themeColor");
+    if (metaTheme) metaTheme.setAttribute("content", selected === "dark" ? "#101116" : "#f2f3f7");
+    if (save) {
+      try { localStorage.setItem("redmi-dashboard-theme", selected); } catch (e) {}
+    }
+  }
+
+  setTheme(initialTheme, false);
+  darkToggle.addEventListener("change", () => {
+    setTheme(darkToggle.checked ? "dark" : "light");
   });
   languageSelect.value = (navigator.language||"en").toLowerCase().startsWith("pl") ? "pl" : "en";
   languageSelect.addEventListener("change",() => {
