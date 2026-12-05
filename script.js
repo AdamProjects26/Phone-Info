@@ -95,21 +95,19 @@
     $("wakeStatus").textContent = translations[lang()].wakeOff;
   }
 
-  // Theme: apply before interaction and persist the user's selection.
+  // Dark mode is the default. Turning the switch OFF enables light mode.
   let savedTheme = null;
   try { savedTheme = localStorage.getItem("redmi-dashboard-theme"); } catch (e) {}
-  const initialTheme = savedTheme === "light" || savedTheme === "dark"
-    ? savedTheme
-    : ((window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) ? "light" : "dark");
+  const initialTheme = savedTheme === "light" ? "light" : "dark";
 
   function setTheme(theme, save = true) {
-    const selected = theme === "light" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", selected);
-    darkToggle.checked = selected === "dark";
+    const isDark = theme === "dark";
+    document.body.classList.toggle("light-mode", !isDark);
+    darkToggle.checked = isDark;
     const metaTheme = document.getElementById("themeColor");
-    if (metaTheme) metaTheme.setAttribute("content", selected === "dark" ? "#101116" : "#f2f3f7");
+    if (metaTheme) metaTheme.setAttribute("content", isDark ? "#101116" : "#f2f3f7");
     if (save) {
-      try { localStorage.setItem("redmi-dashboard-theme", selected); } catch (e) {}
+      try { localStorage.setItem("redmi-dashboard-theme", isDark ? "dark" : "light"); } catch (e) {}
     }
   }
 
