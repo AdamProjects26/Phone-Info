@@ -1,0 +1,83 @@
+
+<body>
+<div class="container">
+
+    <!-- MAIN DASHBOARD -->
+    <div class="top">
+        <div class="brand">◉ Redmi Dashboard</div>
+        <span style="font-size:11px;color:var(--muted)">MIUI STYLE</span>
+    </div>
+
+    <div class="card">
+        <div class="label" data-i18n="time">CURRENT TIME</div>
+        <div class="clock" id="clock">00:00:00</div>
+        <div class="date" id="date"></div>
+    </div>
+
+    <div class="card">
+        <div class="label" data-i18n="battery">BATTERY</div>
+        <div class="battery-top">
+            <div class="percent" id="percent">--%</div>
+            <div class="battery-icon" id="batteryIcon">▰</div>
+        </div>
+        <div class="bar">
+            <div class="fill" id="fill"></div>
+        </div>
+        <div class="status" id="batteryStatus">Checking...</div>
+    </div>
+
+    <div class="card">
+        <div class="label" data-i18n="runtimeTitle">RUNTIME</div>
+        <div class="runtime" id="runtime">00:00:00</div>
+    </div>
+
+    <div class="scroll-hint">↓ Scroll down for Settings ↓</div>
+
+    <!-- SETTINGS SECTION -->
+    <section id="settings">
+        <h2 data-i18n="settingsTitle">Settings</h2>
+
+        <div class="card">
+            <div class="setting">
+                <div>
+                    <div class="setting-title" data-i18n="keep">Keep screen on</div>
+                    <div class="setting-desc" id="wakeStatus"></div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="wakeToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="setting">
+                <div>
+                    <div class="setting-title" data-i18n="dark">Dark mode</div>
+                    <div class="setting-desc" data-i18n="darkDesc">Use a darker appearance.</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="darkToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="setting">
+                <div>
+                    <div class="setting-title" data-i18n="languageTitle">Language</div>
+                    <div class="setting-desc" data-i18n="languageDesc">Choose your language.</div>
+                </div>
+                <select class="language" id="language">
+                    <option value="en">English</option>
+                    <option value="pl">Polski</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <div class="bottom">REDMI DASHBOARD • MIUI STYLE</div>
+
+</div>
+</body>
