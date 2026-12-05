@@ -1,0 +1,19 @@
+.scroll-hint {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 8px;
+}
+
+#settings {
+    padding-top: 20px;
+}
+
+#settings h2 {
+    font-size: 19px;
+    margin: 0 3px 14px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
